@@ -1,0 +1,20 @@
+
+groups:
+  - name: kubernetes-workload-alerts
+    interval: 30s
+    rules:
+      - alert: KubernetesPodCrashLooping
+        expr: |
+          max_over_time(
+            kube_pod_container_status_waiting_reason{
+              reason="CrashLoopBackOff"
+            }[5m]
+          ) == 1
+        for: 10m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "Pod {{ $labels.namespace }}/{{ $labels.pod }} is crash looping"
+          description: "Container {{ $labels.container }} has repeatedly entered CrashLoopBackOff."
+          runbook_url: "https://runbooks.example.com/kubernetes/crashloop"
