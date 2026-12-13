@@ -1,0 +1,22 @@
+
+groups:
+  - name: kubernetes-deployment-alerts
+    interval: 30s
+    rules:
+      - alert: KubernetesDeploymentReplicasMismatch
+        expr: |
+          kube_deployment_spec_replicas
+          !=
+          kube_deployment_status_replicas_available
+        for: 10m
+        labels:
+          severity: warning
+          team: platform
+          category: availability
+        annotations:
+          summary: "Deployment has unavailable replicas"
+          description: >
+            Deployment {{ $labels.namespace }}/{{ $labels.deployment }}
+            does not have its desired number of available replicas.
+          impact: "Reduced workload availability or capacity."
+          runbook_url: "https://runbooks.example.com/kubernetes/deployment"
