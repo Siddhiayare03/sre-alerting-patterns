@@ -1,0 +1,45 @@
+@'
+# SmartAlert-SRE
+
+## Alert Fatigue Reduction in SRE
+
+### Problem
+Monitoring systems can generate multiple alerts for
+the same underlying incident, causing alert fatigue.
+
+### Proposed Solution
+
+1. Alert Grouping
+   Group alerts belonging to the same service.
+
+2. Deduplication
+   Identify repeated alerts using unique fingerprints.
+
+3. Severity Classification
+   Categorize alerts into Critical, Warning and Info.
+
+4. Alert Inhibition
+   Suppress lower-severity alerts when a related
+   critical alert is already firing.
+
+### Example
+
+Service: payments
+
+Alerts:
+- High CPU utilization
+- High memory utilization
+- Payment API unavailable
+
+Grouping key: service=payments
+
+Expected result:
+One grouped notification instead of three
+independent notifications.
+
+### SRE Benefits
+- Reduced notification noise
+- Faster incident response
+- Better alert prioritization
+- Improved on-call experience
+'@ | Set-Content docs/alert-fatigue-reduction.md
